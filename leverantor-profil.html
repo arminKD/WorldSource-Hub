@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Parts Ltd. - Leverantörsprofil</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-globe-asia"></i> WorldSource Hub
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" data-i18n="home">Hem</a>
+                <a href="produkter.html" data-i18n="products">Produkter</a>
+                <a href="leverantorer.html" data-i18n="suppliers">Leverantörer</a>
+                <a href="massor.html" data-i18n="fairs">Mässor</a>
+                <a href="rfq.html" style="color: var(--accent-orange); font-weight: bold;">
+                    <i class="fas fa-hand-holding-usd"></i> <span data-i18n="rfq">RFQ</span>
+                </a>
+                <a href="login.html" class="nav-account" data-i18n="login">Logga in / Registrera</a>
+            </nav>
+            <div class="language-selector">
+                <select id="language-select">
+                    <option value="sv">Svenska (SV)</option>
+                    <option value="en">English (EN)</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <div class="search-bar-container">
+        <div class="container">
+            <div class="search-flex">
+                <div class="category-dropdown">
+                    <i class="fas fa-bars"></i> <span data-i18n="all_categories">Alla Kategorier</span> <i class="fas fa-caret-down"></i>
+                </div>
+                <form class="search-form">
+                    <input type="text" data-i18n="search_placeholder" placeholder="Sök produkter eller leverantörer...">
+                    <button type="submit" data-i18n="search_btn">Sök</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <main class="container" style="padding-top: 20px;">
+
+        <div class="supplier-header">
+            <img src="https://via.placeholder.com/120x120/007AFF/FFFFFF?text=GPL" alt="Företagslogotyp" class="supplier-logo">
+            <div class="supplier-details">
+                <h1>Global Parts Ltd.</h1>
+                <p class="verification-status"><i class="fas fa-check-circle"></i> <span data-i18n="verified_supplier">Verifierad Leverantör</span></p>
+                <p data-i18n="location"><i class="fas fa-map-marker-alt"></i> Shanghai, Kina</p>
+                <p data-i18n="main_products"><i class="fas fa-industry"></i> Huvudprodukter: CNC-bearbetning, formgjutning, stansning.</p>
+
+                <div class="supplier-metrics">
+                    <div class="metric-box">
+                        <strong data-i18n="supplier_rating_label">4.8</strong>
+                        <span>Leverantörsbetyg</span>
+                    </div>
+                    <div class="metric-box">
+                        <strong>98%</strong>
+                        <span data-i18n="response_rate">Svarsfrekvens</span>
+                    </div>
+                    <div class="metric-box">
+                        <strong>5 År</strong>
+                        <span data-i18n="trade_history">Handelshistorik</span>
+                    </div>
+                    <div class="metric-box">
+                        <strong>200+</strong>
+                        <span data-i18n="active_products">Aktiva Produkter</span>
+                    </div>
+                </div>
+            </div>
+            <div style="flex-shrink: 0; text-align: right;">
+                 <a href="kopa-dashboard.html#chat" class="contact-btn" data-i18n="contact_supplier" style="margin-top: 10px;">
+                    <i class="fas fa-comment"></i> Kontakta Leverantören
+                </a>
+            </div>
+        </div>
+
+        <div class="supplier-nav-tabs">
+            <button class="supplier-tab-btn active" data-target="about-tab" data-i18n="about_supplier">Om Leverantören</button>
+            <button class="supplier-tab-btn" data-target="products-tab" data-i18n="products_offered">Erbjudna Produkter</button>
+            <button class="supplier-tab-btn" data-target="contact-tab" data-i18n="contact_details">Kontaktuppgifter</button>
+        </div>
+
+        <div class="supplier-content-section">
+            <div id="about-tab" class="supplier-content" style="display: block;">
+                <h3>Global Parts Ltd.</h3>
+                <p>Grundat 2018, Global Parts Ltd. är en ledande tillverkare specialiserad på högprecisions metallbearbetning för globala kunder inom fordons-, robot- och medicinteknikindustrin.</p>
+
+                <ul class="key-specs" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+                    <li><strong><span data-i18n="year_established">Etablerad År:</span></strong> 2018</li>
+                    <li><strong><span data-i18n="certifications">Certifieringar:</span></strong> ISO 9001:2015, IATF 16949 (för fordonsdelar)</li>
+                    <li><strong><span data-i18n="main_markets">Huvudmarknader:</span></strong> Europa (40%), Nordamerika (30%), Asien (30%)</li>
+                </ul>
+            </div>
+
+            <div id="products-tab" class="supplier-content" style="display: none;">
+                <h3 data-i18n="products_offered">Erbjudna Produkter (200)</h3>
+                <div class="product-grid">
+                    <a href="produkt-detalj.html" class="product-card">
+                        <img src="https://via.placeholder.com/250x150/007AFF/FFFFFF?text=CNC+Aluminium" alt="CNC Aluminium">
+                        <h4>CNC-bearbetade Aluminiumdelar (Batch A)</h4>
+                        <p>80 - 150 SEK / st</p>
+                        <small data-i18n="verified_supplier">Global Parts Ltd.</small>
+                    </a>
+                    <a href="produkt-detalj.html" class="product-card">
+                        <img src="https://via.placeholder.com/250x150/007AFF/FFFFFF?text=Stamped+Alu" alt="Stamped Aluminium">
+                        <h4>Stansade Aluminiumplåtar</h4>
+                        <p>12 - 25 SEK / st</p>
+                        <small data-i18n="verified_supplier">Global Parts Ltd.</small>
+                    </a>
+                    <a href="produkt-detalj.html" class="product-card">
+                        <img src="https://via.placeholder.com/250x150/007AFF/FFFFFF?text=Die+Cast" alt="Die Cast Aluminium">
+                        <h4>Formgjutna Aluminiumhus (IP67)</h4>
+                        <p>180 - 300 SEK / st</p>
+                        <small data-i18n="verified_supplier">Global Parts Ltd.</small>
+                    </a>
+                </div>
+            </div>
+
+            <div id="contact-tab" class="supplier-content" style="display: none;">
+                <h3 data-i18n="contact_details">Kontaktuppgifter</h3>
+                <p><strong>Kontaktperson:</strong> Mr. Chen Li (Försäljningschef)</p>
+                <p><strong>Telefon:</strong> +86 21 5555 1234</p>
+                <p><strong>E-post:</strong> sales@globalparts.cn</p>
+                <p><strong>Adress:</strong> 188 Jingang Road, Shanghai, Kina</p>
+                <a href="kopa-dashboard.html#chat" class="contact-btn" data-i18n="contact_supplier" style="margin-top: 15px;">
+                    <i class="fas fa-comment"></i> Skicka Direktmeddelande
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 WorldSource Hub. <span data-i18n="all_rights">Alla rättigheter reserverade.</span></p>
+            <div class="footer-links">
+                <a href="#" data-i18n="about_us">Om Oss</a>
+                <a href="#" data-i18n="privacy">Integritet</a>
+                <a href="#" data-i18n="terms">Villkor</a>
+                <a href="#" data-i18n="contact">Kontakt</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translation.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

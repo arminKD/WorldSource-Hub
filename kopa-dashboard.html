@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Köparöversikt - WorldSource Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-globe-asia"></i> WorldSource Hub
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" data-i18n="home">Hem</a>
+                <a href="produkter.html" data-i18n="products">Produkter</a>
+                <a href="leverantorer.html" data-i18n="suppliers">Leverantörer</a>
+                <a href="massor.html" data-i18n="fairs">Mässor</a>
+                <a href="rfq.html" style="color: var(--accent-orange); font-weight: bold;">
+                    <i class="fas fa-hand-holding-usd"></i> <span data-i18n="rfq">RFQ</span>
+                </a>
+                <a href="login.html" class="nav-account" data-i18n="logout">Logga ut</a>
+            </nav>
+            <div class="language-selector">
+                <select id="language-select">
+                    <option value="sv">Svenska (SV)</option>
+                    <option value="en">English (EN)</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="dashboard-layout">
+
+            <aside class="dashboard-sidebar">
+                <h2 style="color: var(--primary-blue); margin-top: 0;" data-i18n="buyer_dashboard_title">Köparöversikt</h2>
+                <nav>
+                    <a href="#" class="active"><i class="fas fa-chart-line"></i> Översikt</a>
+                    <a href="#orders"><i class="fas fa-shopping-cart"></i> <span data-i18n="my_orders">Mina Ordrar</span></a>
+                    <a href="#rfqs"><i class="fas fa-file-invoice"></i> RFQ & Offerter</a>
+                    <a href="#chat"><i class="fas fa-comments"></i> <span data-i18n="inbox">Inkorg</span></a>
+                    <a href="#"><i class="fas fa-user-circle"></i> Kontoinställningar</a>
+                </nav>
+            </aside>
+
+            <section class="dashboard-content">
+
+                <h2 class="section-title" style="margin-bottom: 25px;" data-i18n="rfq_status">RFQ & Order Status</h2>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <p data-i18n="active_rfqs">Aktiva RFQ:er</p>
+                        <h3>5</h3>
+                    </div>
+                    <div class="stat-card" style="border-left-color: var(--accent-orange);">
+                        <p data-i18n="pending_orders">Väntande Ordrar</p>
+                        <h3>2</h3>
+                    </div>
+                    <div class="stat-card" style="border-left-color: var(--green-success);">
+                        <p data-i18n="total_spent">Totalt Spenderat (År)</p>
+                        <h3>450 000 SEK</h3>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--text-color); margin-top: 0; margin-bottom: 15px;" data-i18n="quick_actions">Snabba Åtgärder</h3>
+                <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+                    <a href="rfq.html" class="contact-btn" style="background-color: var(--primary-blue); flex: 1; text-align: center;" data-i18n="new_rfq_btn">
+                        <i class="fas fa-plus"></i> Skapa Ny RFQ
+                    </a>
+                    <a href="#orders" class="contact-btn" style="background-color: var(--accent-orange); flex: 1; text-align: center;" data-i18n="view_history_btn">
+                        <i class="fas fa-history"></i> Visa Orderhistorik
+                    </a>
+                </div>
+
+                <h3 id="orders" class="section-title" style="border-bottom: 1px solid var(--border-color); padding-bottom: 5px; margin-bottom: 15px;" data-i18n="my_orders">Mina Ordrar</h3>
+                <div class="order-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-i18n="order_no">Order Nr</th>
+                                <th data-i18n="product">Produkt</th>
+                                <th data-i18n="supplier_name">Leverantör</th>
+                                <th data-i18n="date">Datum</th>
+                                <th data-i18n="total">Total</th>
+                                <th data-i18n="status">Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#8712</td>
+                                <td>Aluminiumdelar (5000st)</td>
+                                <td>Global Parts Ltd.</td>
+                                <td>2025-10-10</td>
+                                <td>125 000 SEK</td>
+                                <td><span class="status-badge status-levererad" data-i18n="status_levererad">Levererad</span></td>
+                                <td><a href="#" class="view-details" data-i18n="view_details_order">Visa Order</a></td>
+                            </tr>
+                            <tr>
+                                <td>#8713</td>
+                                <td>Eco Förpackning (Batch B)</td>
+                                <td>EcoPack Solutions</td>
+                                <td>2025-11-01</td>
+                                <td>15 000 SEK</td>
+                                <td><span class="status-badge status-under-behandling" data-i18n="status_under_behandling">Under Behandling</span></td>
+                                <td><a href="#" class="view-details" data-i18n="view_details_order">Visa Order</a></td>
+                            </tr>
+                            <tr>
+                                <td>#8714</td>
+                                <td>LED High Bay (50st)</td>
+                                <td>FutureLED Tech</td>
+                                <td>2025-11-15</td>
+                                <td>35 000 SEK</td>
+                                <td><span class="status-badge status-betald" data-i18n="status_betald">Betald</span></td>
+                                <td><a href="#" class="view-details" data-i18n="view_details_order">Visa Order</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="chat" class="section-title" style="border-bottom: 1px solid var(--border-color); padding-bottom: 5px; margin-top: 30px; margin-bottom: 15px;" data-i18n="messages">Inkorg (Chatt)</h3>
+                <div class="chat-container">
+                    <div class="chat-list">
+                        <div class="chat-item active">
+                            <div class="chat-item-info">
+                                <h4>Global Parts Ltd.</h4>
+                                <p>Kan du bekräfta leveransdatu...</p>
+                            </div>
+                            <span class="new-message-dot" style="display: none;"></span>
+                        </div>
+                        <div class="chat-item">
+                            <div class="chat-item-info">
+                                <h4>EcoPack Solutions</h4>
+                                <p>Skickade offert för kartonger...</p>
+                            </div>
+                            <span class="new-message-dot"></span>
+                        </div>
+                        <div class="chat-item">
+                            <div class="chat-item-info">
+                                <h4>FutureLED Tech</h4>
+                                <p>Din order är på väg!</p>
+                            </div>
+                            <span class="new-message-dot" style="display: none;"></span>
+                        </div>
+                    </div>
+
+                    <div class="chat-window">
+                        <div class="chat-header">
+                            <h4 id="chat-partner-name">Global Parts Ltd.</h4>
+                        </div>
+                        <div class="messages">
+                            <p style="text-align: center; color: #999; margin-top: 50px;" data-i18n="select_conversation">Välj en konversation för att starta chatten.</p>
+                        </div>
+                        <div class="message-input">
+                            <input type="text" placeholder="Skriv ett meddelande...">
+                            <button><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 WorldSource Hub. <span data-i18n="all_rights">Alla rättigheter reserverade.</span></p>
+            <div class="footer-links">
+                <a href="#" data-i18n="about_us">Om Oss</a>
+                <a href="#" data-i18n="privacy">Integritet</a>
+                <a href="#" data-i18n="terms">Villkor</a>
+                <a href="#" data-i18n="contact">Kontakt</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translation.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

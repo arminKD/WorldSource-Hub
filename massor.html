@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="page_title_fairs">Mässor & Utställningar | WorldSource Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">
+                    <i class="fas fa-globe-asia"></i> WorldSource Hub
+                </div>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="main-nav">
+                <a href="index.html" data-i18n="home">Hem</a>
+                <a href="produkter.html" data-i18n="products">Produkter</a>
+                <a href="leverantorer.html" data-i18n="suppliers">Leverantörer</a>
+                <a href="massor.html" data-i18n="fairs">Mässor</a>
+                <a href="rfq.html" style="color: var(--accent-orange); font-weight: bold;">
+                    <i class="fas fa-hand-holding-usd"></i> <span data-i18n="rfq">RFQ</span>
+                </a>
+                <a href="login.html" class="nav-account">
+                    <i class="fas fa-user"></i> <span data-i18n="login">Logga In</span>
+                </a>
+            </nav>
+            </div>
+    </header>
+
+    <div class="search-bar-container">
+        <div class="container search-flex">
+            <div class="category-dropdown" data-i18n="all_categories">
+                <i class="fas fa-bars"></i> Alla Kategorier
+                <i class="fas fa-angle-down"></i>
+            </div>
+            <div class="search-form">
+                <input type="text" data-i18n-placeholder="search_placeholder" placeholder="Sök produkter, leverantörer eller RFQ">
+                <button type="submit" data-i18n="search">Sök</button>
+            </div>
+        </div>
+    </div>
+    
+    <main class="container">
+        <section class="fair-section">
+            <h2 class="section-title" data-i18n="fairs">Kommande Globala Mässor & Utställningar</h2>
+            
+            <div class="fair-list">
+                <a href="fair-detalj.html" class="fair-card">
+                    <img src="https://via.placeholder.com/400x180/007AFF/FFFFFF?text=Asia+Tech+Expo" alt="Asia Tech Expo">
+                    <div class="fair-content">
+                        <h4>Asia Technology & Innovation Expo</h4>
+                        <div class="fair-info">
+                            <p><i class="fas fa-calendar-alt"></i> Datum: <span class="date">25-27 Mars 2026</span></p>
+                            <p><i class="fas fa-map-marker-alt"></i> Plats: Shanghai, Kina</p>
+                            <p><i class="fas fa-industry"></i> Fokus: Elektronik, Robotik, AI</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="fair-detalj.html" class="fair-card">
+                    <img src="https://via.placeholder.com/400x180/007AFF/FFFFFF?text=Euro+Textile+Week" alt="Euro Textile Week">
+                    <div class="fair-content">
+                        <h4>European Textile Sourcing Week</h4>
+                        <div class="fair-info">
+                            <p><i class="fas fa-calendar-alt"></i> Datum: <span class="date">12-14 Maj 2026</span></p>
+                            <p><i class="fas fa-map-marker-alt"></i> Plats: Milano, Italien</p>
+                            <p><i class="fas fa-tshirt"></i> Fokus: Kläder, Garn, Hållbara Textilier</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="fair-detalj.html" class="fair-card">
+                    <img src="https://via.placeholder.com/400x180/007AFF/FFFFFF?text=Packaging+World" alt="Packaging World Expo">
+                    <div class="fair-content">
+                        <h4>Global Packaging and Logistics World</h4>
+                        <div class="fair-info">
+                            <p><i class="fas fa-calendar-alt"></i> Datum: <span class="date">8-10 Juni 2026</span></p>
+                            <p><i class="fas fa-box"></i> Plats: Frankfurt, Tyskland</p>
+                            <p><i class="fas fa-truck"></i> Fokus: Förpackningsmaskiner, Logistik, Material</p>
+                        </div>
+                    </div>
+                </a>
+                
+            </div>
+            
+            <div class="pagination">
+                <a href="#" class="prev-next">&laquo; Föregående</a>
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#" class="prev-next">Nästa &raquo;</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 WorldSource Hub. <span data-i18n="all_rights">Alla rättigheter reserverade.</span></p>
+            <div class="footer-links">
+                <a href="#" data-i18n="about_us">Om Oss</a>
+                <a href="#" data-i18n="privacy">Integritet</a>
+                <a href="#" data-i18n="terms">Villkor</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script> 
+    <script src="language.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CNC-bearbetade Aluminiumdelar - Produktdetalj</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-globe-asia"></i> WorldSource Hub
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" data-i18n="home">Hem</a>
+                <a href="produkter.html" data-i18n="products">Produkter</a>
+                <a href="leverantorer.html" data-i18n="suppliers">Leverantörer</a>
+                <a href="massor.html" data-i18n="fairs">Mässor</a>
+                <a href="rfq.html" style="color: var(--accent-orange); font-weight: bold;">
+                    <i class="fas fa-hand-holding-usd"></i> <span data-i18n="rfq">RFQ</span>
+                </a>
+                <a href="login.html" class="nav-account" data-i18n="login">Logga in / Registrera</a>
+            </nav>
+            <div class="language-selector">
+                <select id="language-select">
+                    <option value="sv">Svenska (SV)</option>
+                    <option value="en">English (EN)</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <div class="search-bar-container">
+        <div class="container">
+            <div class="search-flex">
+                <div class="category-dropdown">
+                    <i class="fas fa-bars"></i> <span data-i18n="all_categories">Alla Kategorier</span> <i class="fas fa-caret-down"></i>
+                </div>
+                <form class="search-form">
+                    <input type="text" data-i18n="search_placeholder" placeholder="Sök produkter eller leverantörer...">
+                    <button type="submit" data-i18n="search_btn">Sök</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <main class="container" style="padding-top: 20px;">
+
+        <div class="product-detail-container">
+            <div class="product-gallery">
+                <img src="https://via.placeholder.com/400x300/007AFF/FFFFFF?text=CNC+Part+View+1" alt="Huvudbild av produkten" class="main-image">
+                <div style="display: flex; justify-content: center; gap: 10px;">
+                    <img src="https://via.placeholder.com/80x60/007AFF/FFFFFF?text=View+2" alt="Produktvy 2" style="width: 80px; height: 60px; object-fit: cover; border: 1px solid #ccc; border-radius: 4px; cursor: pointer;">
+                    <img src="https://via.placeholder.com/80x60/007AFF/FFFFFF?text=View+3" alt="Produktvy 3" style="width: 80px; height: 60px; object-fit: cover; border: 1px solid #ccc; border-radius: 4px; cursor: pointer;">
+                    <img src="https://via.placeholder.com/80x60/007AFF/FFFFFF?text=View+4" alt="Produktvy 4" style="width: 80px; height: 60px; object-fit: cover; border: 1px solid #ccc; border-radius: 4px; cursor: pointer;">
+                </div>
+            </div>
+
+            <div class="product-info">
+                <h1>CNC-bearbetade Aluminiumdelar (Hög Precision)</h1>
+                <div class="price-range" data-i18n="product_price">80 - 150 SEK / st <small>baserat på kvantitet</small></div>
+
+                <ul class="key-specs">
+                    <li><strong><i class="fas fa-cubes"></i> <span data-i18n="product_moq">MOQ:</span></strong> 500 st</li>
+                    <li><strong><i class="fas fa-truck"></i> <span data-i18n="product_delivery">Leveranstid:</span></strong> 3-4 veckor</li>
+                    <li><strong><i class="fas fa-list-alt"></i> <span data-i18n="product_category">Kategori:</span></strong> Metallbearbetning / Fordonsdelar</li>
+                    <li><strong><i class="fas fa-ruler-combined"></i> Tolerans:</strong> ± 0.02 mm</li>
+                    <li><strong><i class="fas fa-wrench"></i> Material:</strong> Aluminium 6061-T6</li>
+                </ul>
+
+                <h3 style="color: var(--text-color); margin-top: 30px; margin-bottom: 10px;" data-i18n="supplier_info">Leverantörsinformation</h3>
+                <div class="supplier-contact">
+                    <h4 style="color: var(--primary-blue);">Global Parts Ltd. <i class="fas fa-check-circle" style="color: var(--green-success);"></i></h4>
+                    <p data-i18n="location"><i class="fas fa-map-marker-alt"></i> Shanghai, Kina</p>
+                    <p data-i18n="supplier_rating"><i class="fas fa-star" style="color: var(--accent-orange);"></i> 4.8 / 5.0 (120 omdömen)</p>
+                    <a href="leverantor-profil.html" style="font-size: 0.9em; display: block; margin-top: 5px; color: var(--primary-blue); text-decoration: underline;">Visa Leverantörsprofil</a>
+                    <a href="kopa-dashboard.html#chat" class="contact-btn" data-i18n="contact_supplier" style="margin-top: 15px;">
+                        <i class="fas fa-comment"></i> Kontakta Leverantören
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <section class="supplier-content-section" style="margin-top: 20px;">
+            <h2 class="section-title" data-i18n="detailed_description" style="color: var(--text-color); border-bottom: 1px solid var(--border-color);">Detaljerad Beskrivning</h2>
+            <p>Dessa CNC-bearbetade delar är tillverkade av högkvalitativt 6061 aluminium och är designade för applikationer som kräver exceptionell styrka och låg vikt, såsom inom fordonsindustrin och elektronik. Ytan är anodiserad i matt svart för korrosionsbeständighet.</p>
+            <ul>
+                <li><strong>Certifiering:</strong> ISO 9001:2015-certifierad produktion.</li>
+                <li><strong>Kvalitetskontroll:</strong> 100% visuell inspektion och mätning.</li>
+                <li><strong>Användning:</strong> Idealisk för chassin, fästen och specialverktyg.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 WorldSource Hub. <span data-i18n="all_rights">Alla rättigheter reserverade.</span></p>
+            <div class="footer-links">
+                <a href="#" data-i18n="about_us">Om Oss</a>
+                <a href="#" data-i18n="privacy">Integritet</a>
+                <a href="#" data-i18n="terms">Villkor</a>
+                <a href="#" data-i18n="contact">Kontakt</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translation.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

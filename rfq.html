@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="page_title_rfq">Skapa Offertförfrågan (RFQ) | WorldSource Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">
+                    <i class="fas fa-globe-asia"></i> WorldSource Hub
+                </div>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="main-nav">
+                <a href="index.html" data-i18n="home">Hem</a>
+                <a href="produkter.html" data-i18n="products">Produkter</a>
+                <a href="leverantorer.html" data-i18n="suppliers">Leverantörer</a>
+                <a href="massor.html" data-i18n="fairs">Mässor</a>
+                <a href="rfq.html" style="color: var(--accent-orange); font-weight: bold;">
+                    <i class="fas fa-hand-holding-usd"></i> <span data-i18n="rfq">RFQ</span>
+                </a>
+                <a href="login.html" class="nav-account">
+                    <i class="fas fa-user"></i> <span data-i18n="login">Logga In</span>
+                </a>
+            </nav>
+            </div>
+    </header>
+
+    <div class="search-bar-container">
+        <div class="container search-flex">
+            <div class="category-dropdown" data-i18n="all_categories">
+                <i class="fas fa-bars"></i> Alla Kategorier
+                <i class="fas fa-angle-down"></i>
+            </div>
+            <div class="search-form">
+                <input type="text" data-i18n-placeholder="search_placeholder" placeholder="Sök produkter, leverantörer eller RFQ">
+                <button type="submit" data-i18n="search">Sök</button>
+            </div>
+        </div>
+    </div>
+    
+    <main class="container">
+        <div class="rfq-form-container">
+            <h2 data-i18n="create_rfq"><i class="fas fa-hand-holding-usd"></i> Skapa en Offertförfrågan (RFQ)</h2>
+            
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i> Fyll i informationen nedan för att skicka din förfrågan till tusentals verifierade leverantörer.
+            </div>
+
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="product-name">Produktnamn / Tjänst (kortfattat)</label>
+                    <input type="text" id="product-name" name="product_name" placeholder="Ex: Anpassade aluminiumprofiler" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Detaljerad beskrivning & Specifikationer</label>
+                    <textarea id="description" name="description" placeholder="Beskriv vad du söker, material, mått, kvantitetsbehov, leveranstid, etc." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Önskad kvantitet</label>
+                    <input type="number" id="quantity" name="quantity" placeholder="Ex: 5000" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="unit">Enhet</label>
+                    <select id="unit" name="unit" required>
+                        <option value="styck">Styck</option>
+                        <option value="meter">Meter</option>
+                        <option value="kg">KG</option>
+                        <option value="set">Set</option>
+                        <option value="liter">Liter</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Ungefärlig Budget (Valfritt)</label>
+                    <input type="text" id="budget" name="budget" placeholder="Ex: $20,000 - $30,000">
+                </div>
+
+                <div class="form-group">
+                    <label for="attachment">Bifoga Ritningar/Specifikationsfiler (Max 3 filer)</label>
+                    <input type="file" id="attachment" name="attachment" multiple accept=".pdf,.doc,.docx,.jpg,.png,.dwg">
+                </div>
+
+                <button type="submit" class="submit-btn">Skicka RFQ</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 WorldSource Hub. <span data-i18n="all_rights">Alla rättigheter reserverade.</span></p>
+            <div class="footer-links">
+                <a href="#" data-i18n="about_us">Om Oss</a>
+                <a href="#" data-i18n="privacy">Integritet</a>
+                <a href="#" data-i18n="terms">Villkor</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script> 
+    <script src="language.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

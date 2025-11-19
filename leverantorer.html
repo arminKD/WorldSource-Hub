@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="page_title_suppliers">Sök Leverantörer | WorldSource Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">
+                    <i class="fas fa-globe-asia"></i> WorldSource Hub
+                </div>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="main-nav">
+                <a href="index.html" data-i18n="home">Hem</a>
+                <a href="produkter.html" data-i18n="products">Produkter</a>
+                <a href="leverantorer.html" data-i18n="suppliers">Leverantörer</a>
+                <a href="massor.html" data-i18n="fairs">Mässor</a>
+                <a href="rfq.html" style="color: var(--accent-orange); font-weight: bold;">
+                    <i class="fas fa-hand-holding-usd"></i> <span data-i18n="rfq">RFQ</span>
+                </a>
+                <a href="login.html" class="nav-account">
+                    <i class="fas fa-user"></i> <span data-i18n="login">Logga In</span>
+                </a>
+            </nav>
+            </div>
+    </header>
+
+    <div class="search-bar-container">
+        <div class="container search-flex">
+            <div class="category-dropdown" data-i18n="all_categories">
+                <i class="fas fa-bars"></i> Alla Kategorier
+                <i class="fas fa-angle-down"></i>
+            </div>
+            <div class="search-form">
+                <input type="text" data-i18n-placeholder="search_placeholder" placeholder="Sök produkter, leverantörer eller RFQ">
+                <button type="submit" data-i18n="search">Sök</button>
+            </div>
+        </div>
+    </div>
+    
+    <main class="container main-content">
+        <aside class="sidebar">
+            <h3><i class="fas fa-filter"></i> Filtrera Leverantörer</h3>
+            <div class="filter-group">
+                <h4><i class="fas fa-check-circle"></i> Certifiering</h4>
+                <ul>
+                    <li><label><input type="checkbox"> ISO 9001 (5000)</label></li>
+                    <li><label><input type="checkbox"> TUV Certifierad (1200)</label></li>
+                    <li><label><input type="checkbox"> CE-märkt (8000)</label></li>
+                </ul>
+            </div>
+            
+            <div class="filter-group">
+                <h4><i class="fas fa-wrench"></i> Huvudprodukter</h4>
+                <ul>
+                    <li><label><input type="checkbox"> Elektronik (1500)</label></li>
+                    <li><label><input type="checkbox"> Textil (450)</label></li>
+                    <li><label><input type="checkbox"> Maskiner (220)</label></li>
+                </ul>
+                <div class="more-link"><a href="#">Se fler kategorier...</a></div>
+            </div>
+        </aside>
+
+        <section class="product-results">
+            <h2 data-i18n="suppliers">Leverantörer</h2>
+            <div class="sort-options">
+                <label for="sort-by">Sortera efter:</label>
+                <select id="sort-by">
+                    <option value="relevance">Relevans</option>
+                    <option value="rating">Betyg (Högst)</option>
+                    <option value="years">Verksamhetsår (Flest)</option>
+                </select>
+            </div>
+            
+            <div class="supplier-grid">
+                <a href="leverantor-profil.html" class="supplier-result-card">
+                    <div class="logo-container">
+                        <img src="https://via.placeholder.com/80x80/007AFF/FFFFFF?text=GL" alt="Global Parts Ltd. Logo">
+                    </div>
+                    <div class="details">
+                        <h4>Global Parts Ltd.</h4>
+                        <p>Specialister på bildelar och fordonskomponenter. Ledande exportör till Europa.</p>
+                        <div class="verification"><i class="fas fa-check-circle"></i> Verifierad Leverantör (10 år)</div>
+                        <div class="tags">
+                            <span class="tag">Auto</span>
+                            <span class="tag">ISO 9001</span>
+                            <span class="tag">Export</span>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <span class="contact-btn">Kontakta</span>
+                    </div>
+                </a>
+                
+                <a href="leverantor-profil.html" class="supplier-result-card">
+                    <div class="logo-container">
+                        <img src="https://via.placeholder.com/80x80/28a745/FFFFFF?text=EC" alt="EcoPack Solutions Logo">
+                    </div>
+                    <div class="details">
+                        <h4>EcoPack Solutions</h4>
+                        <p>Tillverkare av 100% återvinningsbara förpackningsmaterial för e-handel och livsmedel.</p>
+                        <div class="verification"><i class="fas fa-check-circle"></i> Verifierad Leverantör (3 år)</div>
+                        <div class="tags">
+                            <span class="tag">Förpackning</span>
+                            <span class="tag">Miljövänligt</span>
+                            <span class="tag">Bio-plast</span>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <span class="contact-btn">Kontakta</span>
+                    </div>
+                </a>
+                
+                <a href="leverantor-profil.html" class="supplier-result-card">
+                    <div class="logo-container">
+                        <img src="https://via.placeholder.com/80x80/ff9900/FFFFFF?text=FT" alt="FutureLED Tech Logo">
+                    </div>
+                    <div class="details">
+                        <h4>FutureLED Tech</h4>
+                        <p>Innovativa LED-belysningslösningar för industri och kontor. Anpassade projekt.</p>
+                        <div class="verification"><i class="fas fa-check-circle"></i> Guldmedlem (7 år)</div>
+                        <div class="tags">
+                            <span class="tag">Belysning</span>
+                            <span class="tag">Smart Home</span>
+                            <span class="tag">Projekt</span>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <span class="contact-btn">Kontakta</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="pagination">
+                <a href="#" class="prev-next">&laquo; Föregående</a>
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <span>...</span>
+                <a href="#">25</a>
+                <a href="#" class="prev-next">Nästa &raquo;</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 WorldSource Hub. <span data-i18n="all_rights">Alla rättigheter reserverade.</span></p>
+            <div class="footer-links">
+                <a href="#" data-i18n="about_us">Om Oss</a>
+                <a href="#" data-i18n="privacy">Integritet</a>
+                <a href="#" data-i18n="terms">Villkor</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script> 
+    <script src="language.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="page_title_register">Skapa Konto | WorldSource Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        .hidden {
+            display: none !important;
+        }
+        .radio-group.account-type-group label {
+            flex: 1; 
+        }
+    </style>
+</head>
+<body>
+    
+    <main class="login-page">
+        <div class="login-box" style="max-width: 500px;"> 
+            
+            <a href="index.html" class="logo-link-simple">
+                <div class="logo-simple">
+                    <i class="fas fa-globe-asia"></i> WorldSource Hub
+                </div>
+            </a>
+
+            <h2 data-i18n="create_account_title"><i class="fas fa-user-plus"></i> Skapa ett Gratis Konto</h2>
+            <p data-i18n="select_account_type">Välj din kontotyp för att börja registrera dig.</p>
+
+            <form action="#" method="POST" class="register-form">
+                
+                <fieldset class="account-type-selection">
+                    <legend data-i18n="account_type">Kontotyp</legend>
+                    <div class="input-group">
+                        <div class="radio-group account-type-group">
+                            <input type="radio" id="type-company" name="main_account_type" value="company" checked>
+                            <label for="type-company" data-i18n="company"><i class="fas fa-building"></i> Företag (B2B)</label>
+                            
+                            <input type="radio" id="type-private" name="main_account_type" value="private">
+                            <label for="type-private" data-i18n="private_person"><i class="fas fa-user"></i> Privatperson</label>
+                        </div>
+                    </div>
+                </fieldset>
+                
+                <div id="company-fields">
+                    <div class="input-group">
+                        <label data-i18n="select_b2b_role">Välj Roll i B2B-handeln</label>
+                        <div class="radio-group">
+                            <input type="radio" id="role-buyer" name="b2b_role" value="buyer" checked>
+                            <label for="role-buyer" data-i18n="buyer"><i class="fas fa-shopping-bag"></i> Köpare</label>
+                            
+                            <input type="radio" id="role-supplier" name="b2b_role" value="supplier">
+                            <label for="role-supplier" data-i18n="supplier"><i class="fas fa-industry"></i> Leverantör</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="company_name" data-i18n="company_name">Företagsnamn</label>
+                        <input type="text" id="company_name" name="company_name" placeholder="Ditt Företagsnamn" required> 
+                    </div>
+                </div>
+
+                <div id="private-fields" class="hidden">
+                    <div class="input-group">
+                        <label for="full_name" data-i18n="full_name">Fullständigt Namn</label>
+                        <input type="text" id="full_name" name="full_name" placeholder="Förnamn Efternamn"> 
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="email" data-i18n="email_address">E-postadress</label>
+                    <input type="email" id="email" name="email" placeholder="din.epost@exempel.se" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password" data-i18n="password">Lösenord</label>
+                    <input type="password" id="password" name="password" placeholder="Minst 8 tecken" required>
+                </div>
+
+                <div class="input-group checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms" data-i18n="terms_and_conditions" style="display: inline; font-weight: normal;">
+                        Jag godkänner <a href="#" style="color: var(--primary-blue);">Villkoren och Integritetspolicyn</a>.
+                    </label>
+                </div>
+
+                <button type="submit" class="login-btn" data-i18n="create_account_button">Skapa Konto</button>
+            </form>
+
+            <div class="separator" data-i18n="or_register_with">ELLER REGISTRERA DIG MED</div>
+
+            <div class="social-login-group">
+                <button class="social-btn google-btn">
+                    <i class="fab fa-google"></i> Google
+                </button>
+                <button class="social-btn linkedin-btn">
+                    <i class="fab fa-linkedin-in"></i> LinkedIn
+                </button>
+            </div>
+            
+            <div class="login-footer">
+                <p data-i18n="already_have_account">Har du redan ett konto? <a href="login.html" data-i18n="login">Logga In här</a>.</p>
+            </div>
+            
+            <div class="back-to-home">
+                <a href="index.html">
+                    <i class="fas fa-chevron-left"></i> <span data-i18n="back_to_home">Tillbaka till Hem</span>
+                </a>
+            </div>
+        </div>
+    </main>
+    
+    <script src="translations.js"></script> 
+    <script src="language.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const companyFields = document.getElementById('company-fields');
+            const privateFields = document.getElementById('private-fields');
+            const companyRadio = document.getElementById('type-company');
+            const privateRadio = document.getElementById('type-private');
+            
+            const companyNameInput = document.getElementById('company_name');
+            const fullNameInput = document.getElementById('full_name');
+
+            function updateFormFields() {
+                if (companyRadio.checked) {
+                    companyFields.classList.remove('hidden');
+                    privateFields.classList.add('hidden');
+                    companyNameInput.setAttribute('required', 'required');
+                    fullNameInput.removeAttribute('required');
+                } else {
+                    companyFields.classList.add('hidden');
+                    privateFields.classList.remove('hidden');
+                    companyNameInput.removeAttribute('required');
+                    fullNameInput.setAttribute('required', 'required');
+                }
+            }
+
+            companyRadio.addEventListener('change', updateFormFields);
+            privateRadio.addEventListener('change', updateFormFields);
+
+            updateFormFields();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="page_title_products">Produkter & Katalog | WorldSource Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">
+                    <i class="fas fa-globe-asia"></i> WorldSource Hub
+                </div>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="main-nav">
+                <a href="index.html" data-i18n="home">Hem</a>
+                <a href="produkter.html" data-i18n="products">Produkter</a>
+                <a href="leverantorer.html" data-i18n="suppliers">Leverantörer</a>
+                <a href="massor.html" data-i18n="fairs">Mässor</a>
+                <a href="rfq.html" style="color: var(--accent-orange); font-weight: bold;">
+                    <i class="fas fa-hand-holding-usd"></i> <span data-i18n="rfq">RFQ</span>
+                </a>
+                <a href="login.html" class="nav-account">
+                    <i class="fas fa-user"></i> <span data-i18n="login">Logga In</span>
+                </a>
+            </nav>
+            </div>
+    </header>
+
+    <div class="search-bar-container">
+        <div class="container search-flex">
+            <div class="category-dropdown" data-i18n="all_categories">
+                <i class="fas fa-bars"></i> Alla Kategorier
+                <i class="fas fa-angle-down"></i>
+            </div>
+            <div class="search-form">
+                <input type="text" data-i18n-placeholder="search_placeholder" placeholder="Sök produkter, leverantörer eller RFQ">
+                <button type="submit" data-i18n="search">Sök</button>
+            </div>
+        </div>
+    </div>
+    
+    <main class="container main-content">
+        <aside class="sidebar">
+            <h3><i class="fas fa-filter"></i> Filtrera</h3>
+            <div class="filter-group">
+                <h4><i class="fas fa-industry"></i> Leverantörstyp</h4>
+                <ul>
+                    <li><label><input type="checkbox"> Verifierade (1200)</label></li>
+                    <li><label><input type="checkbox"> Guldmedlem (500)</label></li>
+                    <li><label><input type="checkbox"> Nya (80)</label></li>
+                </ul>
+            </div>
+            
+            <div class="filter-group">
+                <h4><i class="fas fa-map-marker-alt"></i> Ursprungsland</h4>
+                <ul>
+                    <li><label><input type="checkbox"> Kina (15000)</label></li>
+                    <li><label><input type="checkbox"> Vietnam (4500)</label></li>
+                    <li><label><input type="checkbox"> Turkiet (2200)</label></li>
+                </ul>
+                <div class="more-link"><a href="#">Se fler länder...</a></div>
+            </div>
+        </aside>
+
+        <section class="product-results">
+            <h2 data-i18n="products">Produkter</h2>
+            <div class="sort-options">
+                <label for="sort-by">Sortera efter:</label>
+                <select id="sort-by">
+                    <option value="relevance">Relevans</option>
+                    <option value="newest">Nyast</option>
+                    <option value="price_low">Pris (Lågt till Högt)</option>
+                    <option value="price_high">Pris (Högt till Lågt)</option>
+                </select>
+            </div>
+            
+            <div class="product-grid">
+                <a href="produkt-detalj.html" class="product-card">
+                    <img src="https://via.placeholder.com/250x150/007AFF/FFFFFF?text=Industriell+Robot" alt="Industriell Robot">
+                    <h4>Industriell Monteringsrobot YX-300</h4>
+                    <p>Pris via Offert</p>
+                    <small>Automation Tech Co.</small>
+                </a>
+                <a href="produkt-detalj.html" class="product-card">
+                    <img src="https://via.placeholder.com/250x150/007AFF/FFFFFF?text=Skärmskydd" alt="Skärmskydd">
+                    <h4>Härdade Skärmskydd (Bulk 1000st)</h4>
+                    <p>Från $0.50 - $0.80 / Styck</p>
+                    <small>Mobile Accessories Inc.</small>
+                </a>
+                <a href="produkt-detalj.html" class="product-card">
+                    <img src="https://via.placeholder.com/250x150/007AFF/FFFFFF?text=LED+Panel" alt="LED Panel">
+                    <h4>120x30 LED-Panel (Justerbar Färg)</h4>
+                    <p>Från $15.00 - $22.00 / Styck</p>
+                    <small>FutureLED Tech</small>
+                </a>
+                <a href="produkt-detalj.html" class="product-card">
+                    <img src="https://via.placeholder.com/250x150/007AFF/FFFFFF?text=Möbeltyg" alt="Möbeltyg">
+                    <h4>Brandsäkert Möbeltyg (Per meter)</h4>
+                    <p>Från $4.50 - $7.00 / Meter</p>
+                    <small>Textilfabriken B</small>
+                </a>
+            </div>
+            
+            <div class="pagination">
+                <a href="#" class="prev-next">&laquo; Föregående</a>
+                <a href="#">1</a>
+                <a href="#" class="active">2</a>
+                <a href="#">3</a>
+                <a href="#">4</a>
+                <span>...</span>
+                <a href="#">10</a>
+                <a href="#" class="prev-next">Nästa &raquo;</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 WorldSource Hub. <span data-i18n="all_rights">Alla rättigheter reserverade.</span></p>
+            <div class="footer-links">
+                <a href="#" data-i18n="about_us">Om Oss</a>
+                <a href="#" data-i18n="privacy">Integritet</a>
+                <a href="#" data-i18n="terms">Villkor</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script> 
+    <script src="language.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

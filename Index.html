@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="page_title_index">WorldSource Hub - Global B2B Sourcing</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">
+                    <i class="fas fa-globe-asia"></i> WorldSource Hub
+                </div>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="main-nav">
+                <a href="index.html" data-i18n="home">Hem</a>
+                <a href="produkter.html" data-i18n="products">Produkter</a>
+                <a href="leverantorer.html" data-i18n="suppliers">Leverantörer</a>
+                <a href="massor.html" data-i18n="fairs">Mässor</a>
+                <a href="rfq.html" style="color: var(--accent-orange); font-weight: bold;">
+                    <i class="fas fa-hand-holding-usd"></i> <span data-i18n="rfq">RFQ</span>
+                </a>
+                <a href="login.html" class="nav-account">
+                    <i class="fas fa-user"></i> <span data-i18n="login">Logga In</span>
+                </a>
+            </nav>
+            <div class="language-selector"> 
+                 <label for="lang-select" data-i18n="select_language">Välj Språk</label>
+                 <select id="lang-select"></select>
+            </div>
+        </div>
+    </header>
+
+    <div class="search-bar-container">
+        <div class="container search-flex">
+            <div class="category-dropdown" data-i18n="all_categories">
+                <i class="fas fa-bars"></i> Alla Kategorier
+                <i class="fas fa-angle-down"></i>
+            </div>
+            <div class="search-form">
+                <input type="text" data-i18n-placeholder="search_placeholder" placeholder="Sök produkter, leverantörer eller RFQ">
+                <button type="submit" data-i18n="search">Sök</button>
+            </div>
+        </div>
+    </div>
+    
+    <section class="hero-section">
+        <div class="container">
+            <h1 data-i18n="b2b_title">Hitta rätt globala B2B-leverantörer snabbt och säkert</h1>
+            <p data-i18n="b2b_text">Sök bland miljontals produkter, skicka massoffertförfrågningar (RFQ) och kontakta verifierade tillverkare världen över.</p>
+            <div class="hero-actions">
+                <a href="produkter.html" class="contact-btn">
+                    <i class="fas fa-search"></i> <span data-i18n="explore_products">Utforska Produkter</span>
+                </a>
+                 <a href="rfq.html" class="submit-btn">
+                    <i class="fas fa-cloud-upload-alt"></i> <span data-i18n="create_rfq">Skapa en RFQ</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="featured-products">
+            <h2 class="section-title" data-i18n="featured_products">Utvalda Produkter denna vecka</h2>
+            <div class="product-grid">
+                <a href="produkt-detalj.html" class="product-card">
+                    <img src="https://via.placeholder.com/250x150/007AFF/FFFFFF?text=Premium+Hörlurar" alt="Premium Hörlurar">
+                    <h4>Premium Trådlösa Hörlurar</h4>
+                    <p>Från $8.50 - $12.00 / Styck</p>
+                    <small>Leverantör A Ltd.</small>
+                </a>
+                <a href="produkt-detalj.html" class="product-card">
+                    <img src="https://via.placeholder.com/250x150/007AFF/FFFFFF?text=Ekologisk+T-Shirt" alt="Ekologisk T-Shirt">
+                    <h4>Ekologisk T-Shirt (Bulk)</h4>
+                    <p>Från $2.20 - $3.00 / Styck</p>
+                    <small>Textilfabriken B</small>
+                </a>
+                <a href="produkt-detalj.html" class="product-card">
+                    <img src="https://via.placeholder.com/250x150/007AFF/FFFFFF?text=CNC+Maskin" alt="CNC Maskin">
+                    <h4>CNC-bearbetningsmaskin (Ny modell)</h4>
+                    <p>Pris via Offert</p>
+                    <small>Industriell Maskin C</small>
+                </a>
+                <a href="produkt-detalj.html" class="product-card">
+                    <img src="https://via.placeholder.com/250x150/007AFF/FFFFFF?text=Smart+Kamera" alt="Smart Kamera">
+                    <h4>Utomhussäkerhetskamera</h4>
+                    <p>Fån $15.50 - $18.00 / Styck</p>
+                    <small>Teknikföretag D</small>
+                </a>
+            </div>
+
+            <h2 class="section-title" data-i18n="popular_suppliers">Populära Leverantörer</h2>
+            <div class="supplier-list">
+                <a href="leverantor-profil.html" class="supplier-card">
+                    <i class="fas fa-industry"></i>
+                    <h4>Global Parts Ltd.</h4>
+                    <p data-i18n="supplier_1_desc">Specialiserad på fordonsdelar. Verifierad leverantör.</p>
+                </a>
+                <a href="leverantor-profil.html" class="supplier-card">
+                    <i class="fas fa-seedling"></i>
+                    <h4>EcoPack Solutions</h4>
+                    <p data-i18n="supplier_2_desc">Ledande inom miljövänliga förpackningar.</p>
+                </a>
+                <a href="leverantor-profil.html" class="supplier-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h4>FutureLED Tech</h4>
+                    <p data-i18n="supplier_3_desc">Innovativa belysningslösningar.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 WorldSource Hub. <span data-i18n="all_rights">Alla rättigheter reserverade.</span></p>
+            <div class="footer-links">
+                <a href="#" data-i18n="about_us">Om Oss</a>
+                <a href="#" data-i18n="privacy">Integritet</a>
+                <a href="#" data-i18n="terms">Villkor</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script> 
+    <script src="language.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

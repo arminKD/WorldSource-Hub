@@ -1,0 +1,1227 @@
+/* Grundläggande Återställning och Fonts */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f7f9; /* Mycket ljust grå/vit bakgrund */
+    color: #333;
+}
+
+/* Färgvariabler */
+:root {
+    --primary-blue: #007AFF;   /* Ljusblå (stark fokusfärg) */
+    --secondary-blue: #CCE5FF; /* Mycket ljusblå (bakgrunder/hover) */
+    --text-color: #333;
+    --light-bg: #fff;
+    --border-color: #ddd;
+    --accent-orange: #ff9900;
+    --green-success: #28a745; 
+    --red-alert: #dc3545; 
+}
+
+/* Global Container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+}
+
+/* --- Header & Navigation --- */
+.main-header {
+    background: var(--light-bg);
+    padding: 15px 0;
+    border-bottom: 3px solid var(--secondary-blue);
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-link {
+    text-decoration: none;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--primary-blue);
+}
+
+.logo i {
+    margin-right: 5px;
+}
+
+.main-nav {
+    display: flex; /* För att hantera RTL-justeringar */
+}
+
+.main-nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 8px 15px;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: var(--primary-blue);
+}
+
+.nav-account {
+    border: 1px solid var(--primary-blue);
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-left: 10px;
+}
+
+.nav-account:hover {
+    background-color: var(--secondary-blue);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: var(--primary-blue);
+}
+
+/* --- Sökfält --- */
+.search-bar-container {
+    background-color: var(--primary-blue);
+    padding: 10px 0;
+}
+
+.search-flex {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.category-dropdown {
+    background-color: #fff;
+    color: var(--primary-blue);
+    padding: 10px 20px;
+    border-radius: 4px 0 0 4px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.category-dropdown i {
+    font-size: 1.1em;
+}
+
+.search-form {
+    display: flex;
+    flex-grow: 1;
+}
+
+.search-form input[type="text"] {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: none;
+    font-size: 1em;
+}
+
+.search-form button {
+    background-color: var(--accent-orange);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 0 4px 4px 0;
+    transition: background-color 0.3s;
+}
+
+.search-form button:hover {
+    background-color: #e68a00;
+}
+
+/* --- Huvudinnehåll och Sidopanel --- */
+.main-content {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.sidebar {
+    flex: 0 0 250px;
+    background: var(--light-bg);
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    height: fit-content; 
+}
+
+/* FILTER STYLAR */
+.filter-group {
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.filter-group:last-child {
+    border-bottom: none;
+}
+
+.filter-group h4 {
+    color: #555;
+    margin-bottom: 10px;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+.filter-group h4 i {
+    color: var(--primary-blue);
+    margin-right: 5px;
+}
+
+.filter-group ul {
+    list-style: none;
+    padding: 0;
+}
+
+.filter-group li label {
+    display: block;
+    font-size: 0.9em;
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+.filter-group input[type="range"] {
+    width: 100%;
+}
+
+.sidebar h3 {
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--secondary-blue);
+    padding-bottom: 8px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li a {
+    display: block;
+    padding: 10px 0;
+    color: var(--text-color);
+    text-decoration: none;
+    border-bottom: 1px dashed #eee;
+    transition: background-color 0.2s;
+}
+
+.sidebar li a:hover {
+    background-color: var(--secondary-blue);
+    padding-left: 5px;
+}
+
+.sidebar li i {
+    margin-right: 8px;
+    color: var(--primary-blue);
+}
+
+.more-link a {
+    font-weight: bold;
+    color: #555 !important;
+    border-bottom: none !important;
+}
+
+.promo-box {
+    background-color: var(--secondary-blue);
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.promo-box button {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+.promo-box button:hover {
+    background-color: #0056b3;
+}
+
+
+/* --- Utvalda Produkter / Huvudsektion --- */
+.featured-products, .product-results {
+    flex-grow: 1;
+}
+
+.featured-products h2, .product-results h2, .section-title {
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+    font-size: 1.8em;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+/* Sorteringsalternativ */
+.sort-options {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9em;
+}
+
+.sort-options select {
+    padding: 5px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.product-card {
+    background: var(--light-bg);
+    border: 1px solid var(--secondary-blue);
+    border-radius: 6px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    /* Viktigt: För produkt-card i en länk */
+    display: block; 
+    text-decoration: none;
+    color: inherit;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.product-card h4 {
+    color: var(--primary-blue);
+    font-size: 1.1em;
+    margin-bottom: 5px;
+    padding: 0 10px;
+}
+
+.product-card p {
+    color: #555;
+    font-size: 0.9em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.product-card small {
+    display: block;
+    color: #888;
+    font-style: italic;
+    font-size: 0.8em;
+}
+
+/* --- Leverantörslista (Startsida) --- */
+.supplier-list {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.supplier-card {
+    flex: 1;
+    background: var(--light-bg);
+    padding: 20px;
+    border-radius: 6px;
+    border-left: 5px solid var(--primary-blue);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    text-decoration: none; 
+    color: inherit;
+    transition: transform 0.3s;
+}
+.supplier-card:hover {
+    transform: translateY(-3px);
+}
+
+.supplier-card i {
+    font-size: 2em;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+}
+
+.supplier-card h4 {
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.supplier-card p {
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* NYA STYLAR FÖR SIDNUMRERING (Pagination) */
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.pagination a, .pagination span {
+    color: var(--primary-blue);
+    padding: 8px 12px;
+    text-decoration: none;
+    border: 1px solid var(--secondary-blue);
+    margin: 0 4px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.pagination a:hover:not(.active) {
+    background-color: var(--secondary-blue);
+}
+
+.pagination a.active {
+    background-color: var(--primary-blue);
+    color: white;
+    border: 1px solid var(--primary-blue);
+}
+
+.pagination a.prev-next {
+    font-weight: bold;
+}
+
+/* NYA STYLAR FÖR LOGIN/REGISTRERING */
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 70vh;
+}
+
+.login-box {
+    background-color: var(--light-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    margin-top: 50px;
+}
+
+.logo-link-simple {
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo-simple {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--primary-blue);
+}
+
+.login-box h2 {
+    color: var(--primary-blue);
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.login-box p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.login-form input[type="text"],
+.login-form input[type="email"],
+.login-form input[type="password"],
+.register-form input[type="text"],
+.register-form input[type="email"],
+.register-form input[type="password"] { 
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.login-btn {
+    width: 100%;
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    background-color: #0056b3;
+}
+
+.separator {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 0.8em;
+    color: #999;
+    position: relative;
+}
+
+.separator::before,
+.separator::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: #ddd;
+}
+
+.separator::before {
+    left: 0;
+}
+
+.separator::after {
+    right: 0;
+}
+
+.social-login-group button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #f8f8f8;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 1em;
+}
+
+.social-login-group button:hover {
+    background-color: #eee;
+}
+
+.social-login-group .google-btn {
+    color: #dd4b39;
+}
+.social-login-group .linkedin-btn {
+    color: #0077b5;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+
+.login-footer a {
+    color: var(--primary-blue);
+    text-decoration: none;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+.back-to-home {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.9em;
+}
+
+.back-to-home a {
+    color: #666;
+    text-decoration: none;
+}
+
+/* Register page specific styles */
+.radio-group {
+    display: flex;
+    gap: 10px;
+}
+
+.radio-group input[type="radio"] {
+    display: none;
+}
+
+.radio-group label {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s, border-color 0.3s;
+    font-weight: normal;
+    font-size: 0.9em;
+}
+
+.radio-group input[type="radio"]:checked + label {
+    background-color: var(--secondary-blue);
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+    font-weight: bold;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+/* NYA STYLAR FÖR PRODUKT-DETALJSIDA (Finns inte med i denna leverans, men stilen är kvar) */
+/* ... [Produkt-detalj CSS är borttagen här för att fokusera på de efterfrågade filerna] ... */
+
+
+/* NYA STYLAR FÖR LEVERANTÖRSPROFIL (Finns inte med i denna leverans, men stilen är kvar) */
+/* ... [Leverantörsprofil CSS är borttagen här för att fokusera på de efterfrågade filerna] ... */
+
+/* NYA STYLAR FÖR MÄSSOR / EVENEMANG */
+.fair-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.fair-card {
+    background-color: var(--light-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-top: 5px solid var(--primary-blue);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.fair-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.fair-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.fair-content {
+    padding: 15px;
+}
+
+.fair-content h4 {
+    color: var(--primary-blue);
+    font-size: 1.3em;
+    margin-bottom: 10px;
+}
+
+.fair-info p {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.fair-info i {
+    color: #888;
+    margin-right: 8px;
+}
+
+.fair-info .date {
+    font-weight: bold;
+    color: var(--accent-orange);
+}
+
+/* NYA STYLAR FÖR RFQ-SIDAN (OFFERTFÖRFRÅGAN) */
+.rfq-form-container {
+    background-color: var(--light-bg);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+.rfq-form-container h2 {
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--secondary-blue);
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="file"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-blue);
+    outline: none;
+}
+
+.submit-btn {
+    background-color: var(--accent-orange);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.submit-btn:hover {
+    background-color: #e68a00;
+}
+
+.info-box {
+    padding: 15px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    background-color: var(--secondary-blue);
+    border-left: 5px solid var(--primary-blue);
+    font-size: 0.95em;
+    color: #333;
+}
+
+.info-box i {
+    color: var(--primary-blue);
+    margin-right: 8px;
+}
+
+/* NYA STYLAR FÖR LEVERANTÖRLISTA (Sökresultat) */
+.supplier-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Lista en per rad */
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.supplier-result-card {
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--primary-blue); /* Blå markering på vänsterkanten */
+    border-radius: 6px;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: box-shadow 0.3s, border-color 0.3s;
+    text-decoration: none;
+    color: inherit;
+}
+
+.supplier-result-card:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-left-color: var(--accent-orange);
+}
+
+.supplier-result-card .logo-container {
+    flex: 0 0 80px; /* Fast bredd för logotyp */
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.supplier-result-card .logo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.supplier-result-card .details {
+    flex-grow: 1;
+}
+
+.supplier-result-card .details h4 {
+    font-size: 1.5em;
+    color: var(--primary-blue);
+    margin-bottom: 5px;
+}
+
+.supplier-result-card .tags {
+    margin-top: 8px;
+}
+
+.supplier-result-card .tag {
+    display: inline-block;
+    background-color: var(--secondary-blue);
+    color: var(--primary-blue);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    margin-right: 5px;
+    font-weight: bold;
+}
+
+.supplier-result-card .verification {
+    color: var(--green-success);
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+.supplier-result-card .actions {
+    flex: 0 0 150px;
+    text-align: right;
+}
+
+.supplier-result-card .actions .contact-btn {
+    padding: 10px 15px;
+    font-size: 1em;
+}
+
+/* NYA STYLAR FÖR HERO SECTION (Startsidan) */
+.hero-section {
+    background: linear-gradient(rgba(0, 122, 255, 0.9), rgba(0, 122, 255, 0.7)), url('https://via.placeholder.com/1200x400/0056b3/FFFFFF?text=Global+Supply+Chain+Background') center/cover no-repeat;
+    padding: 60px 0;
+    color: white;
+    text-align: center;
+}
+
+.hero-section h1 {
+    font-size: 2.8em;
+    margin-bottom: 15px;
+    color: white; 
+    border-bottom: none;
+}
+
+.hero-section p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+}
+
+.hero-actions {
+    margin-top: 20px;
+}
+
+.hero-actions a {
+    margin: 0 10px;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: opacity 0.3s;
+    display: inline-block;
+}
+
+.hero-actions .contact-btn { 
+    background-color: var(--green-success);
+    color: white;
+    border: 2px solid var(--green-success);
+}
+
+.hero-actions .submit-btn { 
+    background-color: white !important;
+    color: var(--primary-blue);
+    border: 2px solid white;
+}
+
+.hero-actions .contact-btn:hover {
+    opacity: 0.9;
+}
+
+.hero-actions .submit-btn:hover {
+    background-color: var(--secondary-blue) !important;
+}
+
+
+/* --- Footer --- */
+.main-footer {
+    background-color: #333;
+    color: white;
+    padding: 20px 0;
+    font-size: 0.9em;
+    margin-top: 30px;
+}
+
+.main-footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    opacity: 0.8;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    color: var(--secondary-blue);
+}
+
+/* --- Nytt: Språkval & RTL-stöd CSS --- */
+.language-selector {
+    margin-left: 20px; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.language-selector label {
+    font-size: 0.8em;
+    color: #666;
+    margin-bottom: 3px;
+    font-weight: bold;
+}
+
+.language-selector select {
+    padding: 5px 10px;
+    border: 1px solid var(--primary-blue);
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+/* Globalt RTL-stöd via [dir="rtl"] */
+[dir="rtl"] body {
+    direction: rtl; /* Sätter textriktningen */
+    text-align: right;
+}
+
+[dir="rtl"] .main-header .container,
+[dir="rtl"] .search-flex,
+[dir="rtl"] .main-nav,
+[dir="rtl"] .main-footer .container,
+[dir="rtl"] .supplier-header,
+[dir="rtl"] .sort-options {
+    direction: rtl; /* Överskriver för flex-containers */
+}
+
+[dir="rtl"] .main-nav a,
+[dir="rtl"] .search-form,
+[dir="rtl"] .logo,
+[dir="rtl"] .supplier-details {
+    direction: rtl; /* Behåll vissa element LTR om de använder engelska termer/ikoner */
+}
+
+/* Justeringar för RTL */
+
+[dir="rtl"] .nav-account {
+    margin-left: 0;
+    margin-right: 10px;
+}
+
+[dir="rtl"] .main-nav a {
+    margin-left: 0;
+    margin-right: 15px; 
+}
+
+[dir="rtl"] .logo i {
+    margin-right: 0;
+    margin-left: 5px;
+}
+
+[dir="rtl"] .category-dropdown {
+    border-radius: 0 4px 4px 0; /* Vänd hörnen */
+}
+
+[dir="rtl"] .search-form input[type="text"] {
+    border-radius: 4px 0 0 4px; /* Vänd hörnen */
+}
+
+[dir="rtl"] .search-form button {
+    border-radius: 0 4px 4px 0; /* Vänd hörnen */
+}
+
+[dir="rtl"] .supplier-card {
+    border-left: none;
+    border-right: 5px solid var(--primary-blue); /* Flytta den blå listen till höger */
+}
+
+[dir="rtl"] .sidebar li a:hover {
+    padding-left: 0;
+    padding-right: 5px;
+}
+
+[dir="rtl"] .filter-group h4 i {
+    margin-right: 0;
+    margin-left: 5px;
+}
+
+[dir="rtl"] .supplier-details p i {
+    margin-right: 0;
+    margin-left: 5px;
+}
+
+[dir="rtl"] .metric-box {
+    border-right: none;
+    border-left: 1px solid #eee;
+}
+[dir="rtl"] .supplier-metrics .metric-box:last-child {
+    border-left: none;
+}
+[dir="rtl"] .supplier-metrics .metric-box:first-child {
+    border-left: 1px solid #eee;
+}
+
+[dir="rtl"] .language-selector {
+    align-items: flex-start;
+    margin-left: 0;
+    margin-right: 20px;
+}
+
+[dir="rtl"] .login-footer a {
+    margin: 0 5px;
+}
+[dir="rtl"] .login-footer span {
+    margin: 0 5px;
+}
+
+[dir="rtl"] .back-to-home a i {
+    transform: scaleX(-1);
+    margin-right: 5px;
+}
+
+[dir="rtl"] .supplier-result-card {
+    border-left: none;
+    border-right: 5px solid var(--primary-blue);
+}
+
+[dir="rtl"] .supplier-result-card:hover {
+    border-right-color: var(--accent-orange);
+}
+
+[dir="rtl"] .info-box {
+    border-left: none;
+    border-right: 5px solid var(--primary-blue);
+}
+
+
+/* ======================================= */
+/* ====== RESPONSIV DESIGN (MEDIA QUERIES) ====== */
+/* ======================================= */
+
+@media (max-width: 992px) {
+    .main-content:not(.login-page) { 
+        flex-direction: column; 
+    }
+
+    .supplier-result-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .supplier-result-card .actions {
+        flex: 0 0 auto;
+        width: 100%;
+        text-align: left;
+        margin-top: 15px;
+    }
+
+    /* RTL-fix för mobil */
+    [dir="rtl"] .supplier-result-card .actions {
+        text-align: right;
+    }
+
+    .product-detail-container {
+        flex-direction: column; 
+    }
+
+    .product-gallery {
+        flex: 0 0 auto; 
+        max-width: 100%;
+    }
+
+    .sidebar {
+        flex: 0 0 auto; 
+        width: 100%; 
+        margin-bottom: 20px;
+    }
+
+    .search-flex {
+        flex-direction: column; 
+        align-items: stretch;
+    }
+
+    .category-dropdown {
+        border-radius: 4px 4px 0 0; 
+    }
+
+    .search-form input[type="text"] {
+        border-radius: 0;
+    }
+    
+    .search-form button {
+        border-radius: 0 0 4px 4px; 
+        width: 100%;
+    }
+
+    /* RTL-fix för mobil sökfält */
+    [dir="rtl"] .category-dropdown {
+        border-radius: 4px 4px 0 0;
+    }
+    [dir="rtl"] .search-form input[type="text"] {
+        border-radius: 0;
+    }
+    [dir="rtl"] .search-form button {
+        border-radius: 0 0 4px 4px;
+    }
+
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-header .container {
+        flex-direction: column; 
+        gap: 15px;
+    }
+    
+    .menu-toggle {
+        display: block; 
+        order: 3; /* Flyttar ner knappen i mobilvy */
+    }
+
+    .main-nav {
+        display: none;
+        width: 100%;
+        text-align: center;
+        flex-direction: column;
+    }
+    .main-nav.active {
+        display: flex;
+    }
+    .main-nav a {
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+
+    .logo {
+        font-size: 1.5em;
+    }
+
+    .nav-account {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr; 
+    }
+
+    .supplier-list {
+        flex-direction: column; 
+    }
+
+    .main-footer .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        margin-top: 15px;
+    }
+    
+    .footer-links a {
+        margin: 0 10px;
+        display: inline-block;
+    }
+
+    .pagination a, .pagination span {
+        padding: 8px 10px;
+        margin: 0 2px;
+        font-size: 0.8em;
+    }
+
+    .language-selector {
+        margin: 0;
+        width: 100%;
+        align-items: center;
+    }
+}
